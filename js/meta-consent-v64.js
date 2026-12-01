@@ -115,9 +115,10 @@
       const kakao=url.hostname==='pf.kakao.com'||url.hostname==='kakao.com'||url.hostname.endsWith('.kakao.com');
       if(kakao&&loaded&&typeof window.fbq==='function')window.fbq('trackCustom','KakaoConsultClick',{channel:'kakao'});
       if(!gaLoaded||typeof window.gtag!=='function')return;
-      const eventName=kakao?'kakao_consult_click':url.protocol==='tel:'?'phone_consult_click':null;
+      const naverPlace=url.hostname==='map.naver.com'&&url.pathname.startsWith('/p/entry/place/');
+      const eventName=kakao?'kakao_consult_click':url.protocol==='tel:'?'phone_consult_click':naverPlace?'click_naver_place':null;
       // Only fixed event names/channel; no phone number, link URL, form values or personal data.
-      if(eventName)window.gtag('event',eventName,{send_to:GA_ID,channel:kakao?'kakao':'phone'});
+      if(eventName)window.gtag('event',eventName,{send_to:GA_ID,channel:naverPlace?'naver_place':kakao?'kakao':'phone'});
     }catch(e){}
   }
   // Keep opt-out consistent across open tabs sharing this origin.
