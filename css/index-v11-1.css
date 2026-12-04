@@ -92,7 +92,3 @@ body.the303-index-v111 #program [data-sequence].v111-corner-flash .v111-corner{
  body.the303-index-v111 #home.the303-intro-v05 .hero-slider{transition:none!important}
  body.the303-index-v111 #program [data-sequence] .v111-corner{animation:none!important;opacity:0!important}
 }
-/* Keep the photo counter clear of the newly animated lower-right corner. */
-body.the303-index-v111 #program [data-sequence] .v07-sequence-count{
- right:auto;left:13px;bottom:13px;
-}

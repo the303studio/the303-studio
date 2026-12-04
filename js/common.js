@@ -11,6 +11,14 @@
   const year=$('#currentYear');
   if(year) year.textContent=String(new Date().getFullYear());
 
+  /* Business identity is fixed studio information, separate from editor-managed contact values. */
+  $$('.site-footer .footer-info-text').forEach(info=>{
+    if(info.parentElement?.querySelector('.the303-business-info'))return;
+    const legal=document.createElement('div');legal.className='the303-business-info';
+    legal.innerHTML='<span><strong>상호 :</strong> 더303플라잉요가스튜디오</span><span><strong>대표 :</strong> 박혜진</span><span><strong>사업자등록번호 :</strong> 326-03-01289</span>';
+    info.insertAdjacentElement('afterend',legal);
+  });
+
   function closeMenu(){
     if(!panel||!toggle)return;
     panel.classList.remove('open');
