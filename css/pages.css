@@ -160,6 +160,16 @@ body.the303-subpage.the303-reveal-active .the303-reveal-item.is-visible {
 .guide-final-actions { display:flex; flex-direction:column; align-items:center; gap:13px; }
 .guide-final-actions .the303-cta-links { margin-top:0; }
 @media(max-width:480px) { .the303-cta-links { font-size:12px; row-gap:6px; } .the303-cta-separator { padding:0 .45em; } }
+body[data-page="program-guide"] .guide-trial-bottom{justify-content:flex-start;gap:clamp(9px,2.2vw,18px);}
+body[data-page="program-guide"] .guide-trial-bottom>a,
+body[data-page="program-guide"] .guide-trial-bottom>a.guide-trial-reserve{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  color:#5a4841!important;font:600 12px/1.5 'Noto Sans KR',sans-serif!important;
+  letter-spacing:-.02em!important;text-decoration:none;
+  border-bottom:1px solid #ad978c!important;padding:0 0 4px;
+}
+body[data-page="program-guide"] .guide-trial-bottom>a>span{color:inherit;font:500 13px/1 'Noto Sans KR',sans-serif;}
+@media(max-width:400px){body[data-page="program-guide"] .guide-trial-bottom{gap:9px;}body[data-page="program-guide"] .guide-trial-bottom>a,body[data-page="program-guide"] .guide-trial-bottom>a.guide-trial-reserve{font-size:11.5px!important;}}
 body[data-page="program-guide"] .guide-price-note { width:66%; max-width:66%; margin:-3px 0 11px; color:#4f3d37; font-size:13px; line-height:1.5; white-space:nowrap; }
 body[data-page="program-guide"] .guide-price-note span { padding:0 .32em; color:#6c554c; }
 @media(max-width:720px) { body[data-page="program-guide"] .guide-price-note { width:67%; max-width:67%; margin:-2px 0 8px; font-size:12px; white-space:normal; line-height:1.45; } }

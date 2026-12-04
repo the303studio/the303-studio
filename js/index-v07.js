@@ -14,13 +14,17 @@
     const fade=Math.max(0,Number(box.dataset.fade)||140);
     const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
     const canHover=window.matchMedia('(hover: hover) and (pointer: fine)');
+    const mobileMotion=window.matchMedia('(max-width: 850px) and (pointer: coarse)');
     const shell=box.closest('[data-motion-shell]');
     const trigger=shell?.querySelector('[data-motion-trigger]');
+    const filmLink=shell?.querySelector('.v13-film-link');
     const sources=[...box.querySelectorAll('source[data-v09-mobile-default]')];
     let active=0, progress=0, playing=false, inView=false;
     let timer=null, cleanupTimer=null, hoverTimer=null;
     let prepared=false, preparing=null, epoch=0, visibleFrames=frames;
     let replayed=false;
+    let autoPlayed=false;
+    let userOptedMotion=false;
 
     function counter(){if(count)count.textContent=String(active+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0')}
     function updateButton(){
@@ -47,7 +51,7 @@
       if(hoverTimer!==null){clearTimeout(hoverTimer);hoverTimer=null;}
     }
     function still(){
-      clearTimers();playing=false;progress=0;active=0;
+      clearTimers();playing=false;progress=0;active=0;userOptedMotion=false;
       box.classList.remove('v09-film-playing','v111-corner-flash');
       frames.forEach((frame,i)=>{
         frame.classList.toggle('is-current',i===0);
@@ -73,7 +77,7 @@
       box.classList.add('v111-corner-flash');
     }
     function step(){
-      if(!playing||!inView||document.hidden||reduceMotion.matches){still();return;}
+      if(!playing||!inView||document.hidden||(reduceMotion.matches&&!userOptedMotion)){still();return;}
       progress++;
       const available=visibleFrames.length===frames.length?frames:visibleFrames;
       const nextFrame=available[progress % available.length];
@@ -87,8 +91,8 @@
         timer=setTimeout(step,interval);
       }
     }
-    async function warm(){
-      if(reduceMotion.matches)return;
+    async function warm(userInitiated=false){
+      if(reduceMotion.matches&&!userInitiated)return;
       if(prepared)return;
       if(preparing)return preparing;
       syncSources();const thisEpoch=epoch;
@@ -103,16 +107,16 @@
       }).finally(()=>{if(thisEpoch===epoch)preparing=null;});
       return preparing;
     }
-    async function play({restart=false,viaHover=false}={}){
+    async function play({restart=false,viaHover=false,userInitiated=false}={}){
       if(playing&&!restart)return;
       if(viaHover&&!shell?.matches(':hover'))return;
-      if(reduceMotion.matches||!inView||document.hidden)return;
+      if((reduceMotion.matches&&!userInitiated)||!inView||document.hidden)return;
       const thisEpoch=epoch;
-      if(!prepared)await warm();
-      if(thisEpoch!==epoch||!inView||document.hidden||reduceMotion.matches||visibleFrames.length<2)return;
+      if(!prepared)await warm(userInitiated);
+      if(thisEpoch!==epoch||!inView||document.hidden||(reduceMotion.matches&&!userInitiated)||visibleFrames.length<2)return;
       if(viaHover&&!shell?.matches(':hover'))return;
       if(playing&&!restart)return;
-      still();replayed=false;playing=true;progress=0;
+      still();userOptedMotion=userInitiated;replayed=false;playing=true;progress=0;
       box.classList.add('v09-film-playing');
       updateButton();
       timer=setTimeout(step,interval);
@@ -130,12 +134,22 @@
     if(shell){shell.addEventListener('pointerenter',hoverEnter);shell.addEventListener('pointerleave',hoverExit);}
     if(trigger)trigger.addEventListener('click',event=>{
       event.stopPropagation();event.preventDefault();
-      play({restart:true});
+      if(mobileMotion.matches)autoPlayed=true;
+      play({restart:true,userInitiated:true});
     });
-    function setView(value){
+    if(filmLink)filmLink.addEventListener('click',event=>{
+      if(!mobileMotion.matches)return;
+      event.preventDefault();
+      autoPlayed=true;
+      play({restart:true,userInitiated:true});
+    });
+    function setView(value,ratio=0){
       inView=value;
       if(!value){still();return;}
-      if(!reduceMotion.matches)warm();
+      if(!reduceMotion.matches){
+        warm();
+        if(mobileMotion.matches&&ratio>=.6&&!autoPlayed){autoPlayed=true;play({restart:true});}
+      }
     }
     function onMotionChange(){still();if(inView&&!reduceMotion.matches)warm();}
     if(reduceMotion.addEventListener)reduceMotion.addEventListener('change',onMotionChange);
@@ -199,10 +213,10 @@
   });
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>controllers.find(c=>c.box===entry.target)?.setView(entry.isIntersecting));
-    },{rootMargin:'0px 0px -45px 0px',threshold:.2});
+      entries.forEach(entry=>controllers.find(c=>c.box===entry.target)?.setView(entry.isIntersecting,entry.intersectionRatio));
+    },{rootMargin:'0px 0px -45px 0px',threshold:[.2,.6]});
     controllers.forEach(c=>observer.observe(c.box));
-  }else controllers.forEach(c=>c.setView(true));
+  }else controllers.forEach(c=>c.setView(true,1));
   document.addEventListener('visibilitychange',()=>controllers.forEach(c=>document.hidden?c.pause():c.start()));
 
   const frame=document.getElementById('v07Lightbox');

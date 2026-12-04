@@ -116,9 +116,10 @@
       if(kakao&&loaded&&typeof window.fbq==='function')window.fbq('trackCustom','KakaoConsultClick',{channel:'kakao'});
       if(!gaLoaded||typeof window.gtag!=='function')return;
       const naverPlace=url.hostname==='map.naver.com'&&url.pathname.startsWith('/p/entry/place/');
-      const eventName=kakao?'kakao_consult_click':url.protocol==='tel:'?'phone_consult_click':naverPlace?'click_naver_place':null;
+      const naverBooking=url.hostname==='booking.naver.com'&&url.pathname.startsWith('/booking/12/bizes/1791562');
+      const eventName=kakao?'kakao_consult_click':url.protocol==='tel:'?'phone_consult_click':naverPlace?'click_naver_place':naverBooking?'click_naver_booking':null;
       // Only fixed event names/channel; no phone number, link URL, form values or personal data.
-      if(eventName)window.gtag('event',eventName,{send_to:GA_ID,channel:naverPlace?'naver_place':kakao?'kakao':'phone'});
+      if(eventName)window.gtag('event',eventName,{send_to:GA_ID,channel:naverPlace?'naver_place':naverBooking?'naver_booking':kakao?'kakao':'phone'});
     }catch(e){}
   }
   // Keep opt-out consistent across open tabs sharing this origin.

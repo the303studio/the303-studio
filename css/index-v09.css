@@ -31,7 +31,7 @@ body.the303-index-v09 #program [data-sequence].v09-film-playing .v09-film-layer>
 }
 @keyframes the303-v09-film-zoom{from{transform:scale(1)}to{transform:scale(var(--film-zoom,1.04))}}
 body.the303-index-v09 #program [data-sequence] .v07-sequence-count{
-  right:16px;bottom:16px;padding:8px 10px;background:rgba(41,40,39,.60);
+  padding:8px 10px;background:rgba(41,40,39,.60);
   color:#F4F1EC;font-weight:500;letter-spacing:.16em;
 }
 /* Curated warm charcoals and softer display hierarchy; no new decoration. */

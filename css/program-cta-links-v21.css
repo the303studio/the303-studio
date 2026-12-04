@@ -44,6 +44,11 @@ body[data-page="program-flying"] .fly16 .fly16-cta-secondary {
 }
 body[data-page="program-flying"] .fly16 .fly16-cta-primary:focus-visible,
 body[data-page="program-flying"] .fly16 .fly16-cta-secondary:focus-visible {outline:2px solid #fff;outline-offset:4px;}
+/* Keep the existing PC CTA row level with the primary consultation button. */
+body[data-page="program-flying"] .fly16 .fly16-cta-actions>.the303-cta-links,
+body[data-page="program-barre"] .bar17 .b-reserve-actions>.the303-cta-links {
+  align-items:center;margin-top:0;
+}
 @media (max-width:850px) {
   body[data-page="program-flying"] .fly16 .fly16-cta-actions {
     width:100%;flex-direction:column;align-items:center;justify-content:center;gap:14px;
@@ -57,6 +62,13 @@ body[data-page="program-flying"] .fly16 .fly16-cta-secondary:focus-visible {outl
   :is(body[data-page="program-flying"] .fly16, body[data-page="program-barre"] .bar17, body[data-page="program-dance"] .dance18) .the303-program-links a {
     gap:6px;font-size:12px;letter-spacing:-.035em;
   }
+  :is(body[data-page="program-flying"] .fly16, body[data-page="program-barre"] .bar17) .the303-program-links {
+    flex-wrap:nowrap;gap:6px clamp(14px,4vw,22px);
+  }
+  :is(body[data-page="program-flying"] .fly16, body[data-page="program-barre"] .bar17) .the303-program-links a {
+    white-space:nowrap;font-size:12px;font-weight:600;letter-spacing:-.035em;
+  }
+  :is(body[data-page="program-flying"] .fly16, body[data-page="program-barre"] .bar17) .the303-program-links a:nth-child(3) {display:none;}
   body[data-page="program-flying"] .fly16 .fly16-other,
   body[data-page="program-barre"] .bar17 .b-other,
   body[data-page="program-dance"] .dance18 .d-other {margin-top:25px;}
